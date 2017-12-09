@@ -17,10 +17,26 @@ import javax.swing.tree.TreeNode;
 public class MyTree<E> extends TreeSet<E>{
     
     
-    private static interface Nodo{
+    private static interface Dato<E> {
+        public boolean add(E elemento);
+        public boolean findElemento(E elemnto);
+        public Dato<E>[] divicion();
+    }
+    
+    private static  abstract class Nodo {
+        
+        private Dato interno;
+        private Nodo childIzq;
+        private Nodo childDer;
+        
+        public boolean isLeaf(){
+            return childIzq==null&&childDer==null; 
+        }
+        public Dato getDato(){return interno;}
         
     }
     
+        
     @Override
     public boolean isEmpty(){
         return false;
