@@ -7,13 +7,17 @@ public class TreeAVL<E extends CompareTo<E>>{
   }
   boolean add(E e){
     try{
-      if(raiz.compareTo(e)==0)
+      if(raiz.compareTo(e)==0 && raiz.getAltura()==0)
+        break;
+      
+      if(raiz.compareTo(e)==-1 && raiz.getAltura()==0) 
+        raiz.setChildDer(new Nodo(e));
+      else
         insertar(raiz.getChildDer,e)
       
-      if(raiz.compareTo(e)==-1) 
-        insertar(raiz.getChildDer,e)
-      
-      if(raiz.compareTo(e)==1)
+      if(raiz.compareTo(e)==1 && raizz.getAltura()==0)
+        raiz.setChildIzq(new Nodo(e));
+      else
         insertar(raiz.getChildIzq,e)
       
     }
