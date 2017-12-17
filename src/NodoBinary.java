@@ -4,11 +4,21 @@ public class NodoBinary<E> implements NodoBase<E>{
   private NodoBinary childDer;
   private NodoBinary childIzq;
   private int altura;
+  
+  public NodoBinary(){
+    dato=null;
+  }
+  
+  public NodoBinary(E dato){
+    this.dato=dato;
+  }
+
   public E getDato(){
     return dato;
   }
   
   public void setDato(E dato){
+
     this.dato=dato;
   }
   
@@ -38,6 +48,6 @@ public class NodoBinary<E> implements NodoBase<E>{
   }
 
   public boolean isEmpty(){
-    return true;
+    return dato!=null;
   }
 }
