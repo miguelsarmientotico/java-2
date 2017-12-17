@@ -1,45 +1,18 @@
 import java.util.*;
 
-public class TreeAVL<E extends CompareTo<E>>{
-  Nodo raiz;
+public class TreeAVL<E> implements Tree<E>{
+  NodoBase raiz;
   TreeAVL(){
-    raiz=new Nodo();
+    raiz=new NodoHash();
   }
-  boolean add(E e){
-    try{
-      if(raiz.compareTo(e)==0 && raiz.getAltura()==0)
-        break;
-      
-      if(raiz.compareTo(e)==-1 && raiz.getAltura()==0) 
-        raiz.setChildDer(new Nodo(e));
-      else
-        insertar(raiz.getChildDer,e)
-      
-      if(raiz.compareTo(e)==1 && raizz.getAltura()==0)
-        raiz.setChildIzq(new Nodo(e));
-      else
-        insertar(raiz.getChildIzq,e)
-      
-    }
-    catch(Exception error){
-      raiz.setDato(e);
-    }
+  public boolean add(E e){
+    return true;
   }
 
-  boolean isEmpty(){
-    return raiz==null;
-  }
 
-  int compareTo(E e){
-    if((Integer)raiz.getDato()==(Integer)e)
-      return 0;
 
-    if((Integer)raiz.getDato()<(Integer)e)
-      return -1;
-
-    if((Integer)raiz.getDato()>(Integer)e)
-      return 1;
-
+  public boolean isEmpty(){
+    return raiz!=null;
   }
 
 }
