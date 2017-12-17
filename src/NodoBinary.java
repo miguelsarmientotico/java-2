@@ -3,13 +3,21 @@ public class NodoBinary<E> implements NodoBase<E>{
   private E dato;
   private NodoBinary childDer;
   private NodoBinary childIzq;
-
+  private int altura;
   public E getDato(){
     return dato;
   }
   
   public void setDato(E dato){
     this.dato=dato;
+  }
+  
+  public int getAltura(){
+    return altura;
+  }
+
+  public void setAltura(int altura){
+    this.altura=altura;
   }
 
   public NodoBinary getChildDer(){
