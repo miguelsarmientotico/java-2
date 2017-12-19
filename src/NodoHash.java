@@ -4,17 +4,29 @@ public class NodoHash<E> implements NodoBase<E>{
   private MyHash<E> hash;
   private int altura;
   private static int size=5;
-  public class MyHash<E>{
+  public class MyHash<E>implements Comparable<E>{
     Hashtable<Integer,E> myHash;
     E dato;
     int size;
+    int cont=1;
+    int altura=0;
     MyHash(int size){
       this.size=size;
       myHash=new Hashtable<Integer,E>(size);
     }
 
     public boolean add(E dato){
-      //myHash.put(1,dato);
+      int aux=cont;
+      myHash.put(cont,dato);
+      while(aux>1){
+        aux--;
+        E auxE=myHash.get(aux);
+        //if(dato.compareTo(auxE)==1){
+          myHash.put(aux,dato);
+          myHash.put(cont,auxE);
+        //}
+      }
+      cont++;
       return true;
     }
 
@@ -26,6 +38,10 @@ public class NodoHash<E> implements NodoBase<E>{
       return myHash.isEmpty();
     }
 
+    public int compareTo(E e){
+      return 0;
+    }
+
 
   }
 
@@ -35,7 +51,14 @@ public class NodoHash<E> implements NodoBase<E>{
   }
 
   NodoHash(E dato){
+    /*
+       @post altura>=0
+    */
     this.dato=dato;
+  }
+
+  public int compareTo(E e){
+    return 0;
   }
   public int getSize(){
     return size;
